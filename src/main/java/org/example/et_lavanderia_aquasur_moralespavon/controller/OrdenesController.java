@@ -243,7 +243,7 @@ public class OrdenesController {
 
     private void abrirFormularioSecundario(Orden original) {
         try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/org/example/demo1/orden-form-view.fxml"));
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/org/example/et_lavanderia_aquasur_moralespavon/orden-form-view.fxml"));
             Parent contenido = loader.load();
             OrdenFormController formulario = loader.getController();
             formulario.configurar(clienteRepository.listarTodos(), original);

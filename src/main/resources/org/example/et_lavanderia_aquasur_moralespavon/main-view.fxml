@@ -11,7 +11,7 @@
 
 <BorderPane xmlns="http://javafx.com/javafx/21"
             xmlns:fx="http://javafx.com/fxml/1"
-            fx:controller="org.example.demo1.controller.MainController"
+            fx:controller="org.example.et_lavanderia_aquasur_moralespavon.controller.MainController"
             prefWidth="1280" prefHeight="760">
 
     <top>
