@@ -1,0 +1,53 @@
+CREATE DATABASE IF NOT EXISTS prueba_aquasur
+    CHARACTER SET utf8mb4
+    COLLATE utf8mb4_0900_ai_ci;
+USE prueba_aquasur;
+
+CREATE TABLE IF NOT EXISTS clientes (
+    rut VARCHAR(10) NOT NULL,
+    nombres VARCHAR(80) NOT NULL,
+    apellidos VARCHAR(80) NOT NULL,
+    telefono VARCHAR(25) NOT NULL,
+    correo VARCHAR(120) NOT NULL,
+    CONSTRAINT pk_clientes PRIMARY KEY (rut),
+    CONSTRAINT chk_clientes_rut CHECK (rut REGEXP '^[0-9]{7,8}-[0-9K]$'),
+    CONSTRAINT chk_clientes_correo CHECK (correo LIKE '%_@_%.__%')
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS ordenes (
+    codigo VARCHAR(20) NOT NULL,
+    rut_cliente VARCHAR(10) NOT NULL,
+    fecha_ingreso DATE NOT NULL,
+    tipo_servicio VARCHAR(10) NOT NULL,
+    modalidad VARCHAR(10) NOT NULL,
+    estado VARCHAR(12) NOT NULL DEFAULT 'PENDIENTE',
+    CONSTRAINT pk_ordenes PRIMARY KEY (codigo),
+    CONSTRAINT fk_ordenes_cliente FOREIGN KEY (rut_cliente)
+        REFERENCES clientes (rut) ON UPDATE CASCADE ON DELETE RESTRICT,
+    CONSTRAINT chk_ordenes_tipo CHECK (tipo_servicio IN ('PESO', 'SECO')),
+    CONSTRAINT chk_ordenes_modalidad CHECK (modalidad IN ('NORMAL', 'EXPRESS')),
+    CONSTRAINT chk_ordenes_estado CHECK (estado IN ('PENDIENTE', 'ENTREGADA')),
+    INDEX idx_ordenes_cliente (rut_cliente),
+    INDEX idx_ordenes_fecha (fecha_ingreso),
+    INDEX idx_ordenes_estado (estado)
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS detalle_lavado_peso (
+    codigo_orden VARCHAR(20) NOT NULL,
+    peso DECIMAL(8,2) NOT NULL,
+    CONSTRAINT pk_detalle_lavado_peso PRIMARY KEY (codigo_orden),
+    CONSTRAINT fk_peso_orden FOREIGN KEY (codigo_orden)
+        REFERENCES ordenes (codigo) ON UPDATE CASCADE ON DELETE CASCADE,
+    CONSTRAINT chk_peso_minimo CHECK (peso >= 1.00)
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS detalle_lavado_seco (
+    codigo_orden VARCHAR(20) NOT NULL,
+    categoria VARCHAR(12) NOT NULL,
+    cantidad INT NOT NULL,
+    CONSTRAINT pk_detalle_lavado_seco PRIMARY KEY (codigo_orden),
+    CONSTRAINT fk_seco_orden FOREIGN KEY (codigo_orden)
+        REFERENCES ordenes (codigo) ON UPDATE CASCADE ON DELETE CASCADE,
+    CONSTRAINT chk_seco_categoria CHECK (categoria IN ('CAMISA', 'PANTALON', 'CHAQUETA', 'ABRIGO')),
+    CONSTRAINT chk_seco_cantidad CHECK (cantidad > 0)
+) ENGINE=InnoDB;
