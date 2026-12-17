@@ -6,9 +6,100 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
-<AnchorPane xmlns="http://javafx.com/javafx"
-            xmlns:fx="http://javafx.com/fxml"
-            fx:controller="CONTROLLER_NAME"
-            prefHeight="400.0" prefWidth="600.0">
+<?import javafx.geometry.Insets?>
+<SplitPane xmlns="http://javafx.com/javafx/21"
+           xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="org.example.demo1.controller.ClientesController"
+           dividerPositions="0.30">
 
-</AnchorPane>
+    <!-- Panel izquierdo: Formulario de cliente -->
+    <VBox spacing="10" style="-fx-background-color: white;">
+        <padding>
+            <Insets top="18" right="18" bottom="18" left="18"/>
+        </padding>
+
+        <Label fx:id="lblTituloCliente" text="Nuevo cliente"
+               style="-fx-font-size: 17px; -fx-font-weight: bold; -fx-text-fill: #24343e;"/>
+
+        <GridPane hgap="8" vgap="10">
+            <columnConstraints>
+                <ColumnConstraints minWidth="95" prefWidth="100"/>
+                <ColumnConstraints hgrow="ALWAYS"/>
+            </columnConstraints>
+
+            <Label text="RUT" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+            <TextField fx:id="txtRut" promptText="12345678-K"
+                       GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+            <Label text="Nombres" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+            <TextField fx:id="txtNombres" promptText="Nombres"
+                       GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+            <Label text="Apellidos" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+            <TextField fx:id="txtApellidos" promptText="Apellidos"
+                       GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+            <Label text="Teléfono" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+            <TextField fx:id="txtTelefono" promptText="+56 9 1234 5678"
+                       GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+
+            <Label text="Correo" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+            <TextField fx:id="txtCorreo" promptText="correo@ejemplo.cl"
+                       GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+        </GridPane>
+
+        <Label text="RUT de 9 a 10 caracteres, sin puntos ni espacios, con guion y dígito o K."
+               wrapText="true"
+               style="-fx-font-size: 12px; -fx-text-fill: #61747c;"/>
+
+        <HBox spacing="8">
+            <Button fx:id="btnGuardarCliente" text="Registrar cliente" onAction="#guardarCliente"
+                    maxWidth="Infinity" HBox.hgrow="ALWAYS"
+                    style="-fx-background-color: #126b75; -fx-text-fill: white; -fx-font-weight: bold;"/>
+            <Button fx:id="btnLimpiarCliente" text="Limpiar" onAction="#limpiarCliente"/>
+        </HBox>
+
+        <Label fx:id="lblErrorCliente" text="" wrapText="true" visible="false" managed="false"
+               style="-fx-text-fill: #a32830; -fx-font-size: 12px;"/>
+    </VBox>
+
+    <!-- Panel derecho: Listado y acciones de clientes -->
+    <VBox spacing="10" style="-fx-background-color: #f4f7f7;">
+        <padding>
+            <Insets top="18" right="18" bottom="18" left="18"/>
+        </padding>
+
+        <Label text="Clientes registrados"
+               style="-fx-font-size: 17px; -fx-font-weight: bold; -fx-text-fill: #24343e;"/>
+
+        <HBox spacing="8" alignment="CENTER_LEFT">
+            <TextField fx:id="txtBuscarCliente" promptText="RUT, nombres o apellidos"
+                       HBox.hgrow="ALWAYS"/>
+            <Button fx:id="btnBuscarCliente" text="Buscar" onAction="#buscarClientes"/>
+            <Button fx:id="btnLimpiarFiltrosCliente" text="Limpiar filtros" onAction="#limpiarFiltrosCliente"/>
+        </HBox>
+
+        <TableView fx:id="tablaClientes" VBox.vgrow="ALWAYS">
+            <columns>
+                <TableColumn fx:id="colRut" text="RUT" prefWidth="125"/>
+                <TableColumn fx:id="colNombres" text="Nombres" prefWidth="155"/>
+                <TableColumn fx:id="colApellidos" text="Apellidos" prefWidth="165"/>
+                <TableColumn fx:id="colTelefono" text="Teléfono" prefWidth="140"/>
+                <TableColumn fx:id="colCorreo" text="Correo electrónico" prefWidth="210"/>
+            </columns>
+        </TableView>
+
+        <Label text="Seleccione un cliente para consultar sus datos o realizar una operación."
+               style="-fx-font-size: 12px; -fx-text-fill: #637780;"/>
+
+        <Separator/>
+
+        <HBox spacing="10" alignment="CENTER_LEFT">
+            <Label fx:id="lblCantidadClientes" text="0 clientes visualizados"
+                   style="-fx-font-size: 13px;"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button fx:id="btnModificarCliente" text="Modificar" onAction="#modificarCliente" disable="true"/>
+            <Button fx:id="btnEliminarCliente" text="Eliminar" onAction="#eliminarCliente" disable="true"/>
+        </HBox>
+    </VBox>
+</SplitPane>
