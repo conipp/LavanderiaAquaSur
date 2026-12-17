@@ -4,9 +4,9 @@ module org.example.lavanderia {
     requires java.sql;
     requires mysql.connector.j;
 
-    opens org.example.lavanderia to javafx.fxml;
-    opens org.example.lavanderia.controller to javafx.fxml;
-    opens org.example.lavanderia.model to javafx.base;
+    opens org.example.et_lavanderia_aquasur_moralespavon to javafx.fxml;
+    opens org.example.et_lavanderia_aquasur_moralespavon.controller to javafx.fxml;
+    opens org.example.et_lavanderia_aquasur_moralespavon.model to javafx.base;
 
-    exports org.example.lavanderia;
+    exports org.example.et_lavanderia_aquasur_moralespavon;
 }

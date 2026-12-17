@@ -8,8 +8,8 @@ import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
-import org.example.demo1.model.Cliente;
-import org.example.demo1.repository.ClienteRepository;
+import org.example.et_lavanderia_aquasur_moralespavon.model.Cliente;
+import org.example.et_lavanderia_aquasur_moralespavon.repository.ClienteRepository;
 
 import java.io.IOException;
 import java.sql.SQLException;

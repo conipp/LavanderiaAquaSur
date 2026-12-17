@@ -1,4 +1,4 @@
-package org.example.demo1.controller;
+package org.example.et_lavanderia_aquasur_moralespavon.controller;
 
 import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;

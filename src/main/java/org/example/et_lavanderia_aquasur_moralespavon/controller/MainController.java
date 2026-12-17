@@ -12,8 +12,8 @@ import javafx.scene.layout.StackPane;
 import java.io.IOException;
 
 public class MainController {
-    private static final String RUTA_ORDENES = "/org/example/demo1/ordenes-view.fxml";
-    private static final String RUTA_CLIENTES = "/org/example/demo1/clientes-view.fxml";
+    private static final String RUTA_ORDENES = "/org/example/et_lavanderia_aquasur_moralespavon/ordenes-view.fxml";
+    private static final String RUTA_CLIENTES = "/org/example/et_lavanderia_aquasur_moralespavon/clientes-view.fxml";
 
     private static final String ESTILO_PESTANA_ACTIVA =
             "-fx-background-color: white; -fx-border-color: #bbc7ca; -fx-text-fill: #126b75; -fx-font-weight: bold;";
@@ -80,7 +80,7 @@ public class MainController {
             Parent vista = loader.load();
             contenedorPrincipal.getChildren().setAll(vista);
             Object controller = loader.getController();
-            if (controller instanceof OrdenesController oc) {
+            if (controller instanceof org.example.et_lavanderia_aquasur_moralespavon.controller.OrdenesController oc) {
                 this.ordenesController = oc;
             } else if (controller instanceof ClientesController cc) {
                 this.clientesController = cc;
